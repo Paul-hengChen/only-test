@@ -35,3 +35,9 @@ Manifest: `qa_reports/expected-red_t1-add.txt` (2 entries, unchanged). Actual re
 - S2 — npm test (test/add.test.mjs — S2 — a non-number is refused) — ok, exit 0; mutation controls red as expected — pass
 
 Suite: `npm test` → tests 3, pass 3, fail 0.
+## 2026-11-29T15:04:14.798Z — PASS — by code-reviewer
+
+suite-result: 3/3 passed (server-recorded from qa_suite_result; command: npm test)
+
+APPROVED (round 2). F1 resolved: S2 now asserts /\b(?:parameter|argument)\s+[`'"]?a\b/ and doesNotMatch the b equivalent. Independent mutation run (out-of-worktree copy, committed test): wrong-arg "parameter `b`" -> red; "expected a number" -> red; both-named -> red; committed impl -> green. S1 green throughout. Recommended (non-blocking): the keyword requirement also rejects arguably-valid wordings ("`a` must be a number", "argument 1 ..."); accepted as a documented narrowing of open wording, not a contradiction of S2. Optional: NaN/Infinity pass typeof guard (ticket silent). Lane boundary clean; T1.md diff limited to Verification lines; evidence files contain no absolute paths/usernames; npm audit ENOLOCK accepted (zero deps). Expected-red manifest: both entries green, no off-manifest reds.
+
