@@ -1,0 +1,6 @@
+# t2-sum expected-red manifest (qa-engineer, T-T2-01, 2026-11-29)
+# Reason: src/sum.mjs is not built yet (T-T2-02), so test/sum.test.mjs fails at
+# import with ERR_MODULE_NOT_FOUND; node:test reports the whole file as one
+# failing subtest and neither scenario test runs.
+test/sum.test.mjs | S1 — a list is summed
+test/sum.test.mjs | S2 — an empty list sums to zero

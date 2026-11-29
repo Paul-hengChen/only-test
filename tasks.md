@@ -11,3 +11,4 @@
 ## Closed Lanes
 
 <!-- lane_closed: ticket=t1 branch=feat/t1-add base_sha=7e434878e78619a0653b36a852dc98065b916aba pr=none history=.current/history/2026-11/t1/ closed_at=2026-11-29T15:06:07.241Z (base_sha invalidated by a history rewrite; git log -i --grep t1 is the universal fallback) -->
+<!-- lane_closed: ticket=t2 branch=feat/t2-sum base_sha=c9aac0f7d32d1b3fe81ac0a6edf1dac0644532bf pr=none history=.current/history/2026-11/t2/ closed_at=2026-11-29T15:16:43.583Z (base_sha invalidated by a history rewrite; git log -i --grep t2 is the universal fallback) -->
