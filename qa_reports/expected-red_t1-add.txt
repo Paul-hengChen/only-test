@@ -1,0 +1,6 @@
+# t1-add expected-red manifest (qa-engineer, T-T1-01, 2026-11-29)
+# Reason: src/add.mjs is not built yet (T-T1-02), so test/add.test.mjs fails at
+# import with ERR_MODULE_NOT_FOUND; node:test reports the whole file as one
+# failing subtest and neither scenario test runs.
+test/add.test.mjs | S1 — two numbers are added
+test/add.test.mjs | S2 — a non-number is refused
