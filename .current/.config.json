@@ -4,5 +4,6 @@
   "artifacts": "repo",
   "cutApprovalAutoTier": {
     "manifest": true
-  }
+  },
+  "laneProtocolAddendum": "docs/lane-protocol-addendum.md"
 }
