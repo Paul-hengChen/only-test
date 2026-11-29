@@ -2,3 +2,4 @@
 {"ts":"2026-11-29T15:11:40.883Z","feature":"t2-sum","agent_id":"pm","dispatch_mechanism":"inline","dispatch_mechanism_tier":"opus"}
 {"ts":"2026-11-29T15:12:18.658Z","feature":"t2-sum","agent_id":"qa-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
 {"ts":"2026-11-29T15:13:04.759Z","feature":"t2-sum","agent_id":"qa-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
+{"ts":"2026-11-29T15:13:48.364Z","feature":"t2-sum","agent_id":"sr-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
