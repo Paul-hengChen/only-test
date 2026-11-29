@@ -21,3 +21,17 @@ suite-result: 3/3 passed (server-recorded from qa_suite_result; command: npm tes
 
 CHANGES_REQUESTED (test defect -> qa-engineer). F1 required: test/add.test.mjs:20 assert.match(err.message, /\ba\b/) also matches the English article 'a'. Negative control on an out-of-worktree copy with the unmodified test: an impl throwing "add: parameter `b` must be a number" for add("2",3) passes S2; an impl throwing "expected a number" passes S2. The test therefore cannot prove 'message names the bad argument'. Fix direction (wording stays open, qa decides): assert on the parameter token, e.g. /`a`/ plus doesNotMatch /`b`/, or /\b(parameter|argument)\s+`?a`?\b/; record the pinned token in qa_reports/tests_t1-add.md. The current src/add.mjs should pass a corrected test. Implementation sound (typeof guards before +, a checked before b). Lane boundary clean; T1.md edits limited to Verification lines. Evidence files contain no absolute paths or usernames. npm audit ENOLOCK accepted (zero deps, no lockfile, deps out of scope). Expected-red manifest: S1, S2 both green, no off-manifest reds.
 
+
+## Round 2 — APPROVED — by code-reviewer
+
+## Expected-Red Diff
+Manifest: `qa_reports/expected-red_t1-add.txt` (2 entries, unchanged). Actual reds in `npm test` with the committed source and tests: none.
+- test/add.test.mjs | S1 — two numbers are added — on manifest, now green — built (T-T1-02).
+- test/add.test.mjs | S2 — a non-number is refused — on manifest, now green — built (T-T1-02). The tightened assertion is confirmed discriminating by an independent mutation run (wrong-arg, no-arg and both-named variants all go red).
+- Off-manifest reds: none (smoke test green).
+
+## AC Execution Log
+- S1 — npm test (test/add.test.mjs — S1 — two numbers are added) — ok, exit 0 — pass
+- S2 — npm test (test/add.test.mjs — S2 — a non-number is refused) — ok, exit 0; mutation controls red as expected — pass
+
+Suite: `npm test` → tests 3, pass 3, fail 0.
