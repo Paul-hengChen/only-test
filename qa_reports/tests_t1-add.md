@@ -16,7 +16,7 @@ Test-file placement: no existing test covered `add`; new file `test/add.test.mjs
 ## Open Interface Details
 
 - **Export shape**: named export `add` from `src/add.mjs` (decided by the spec, not open).
-- **TypeError message**: the spec leaves wording open. The S2 test asserts only `err instanceof TypeError` and that `err.message` matches `/\ba\b/` (names parameter `a`, the bad argument in `add("2", 3)`). No further wording is pinned, per the ticket. Note for the judge: `/\ba\b/` would also match the English article "a" (e.g. "expected a number"); the brief chose this minimal constraint deliberately. sr-engineer should name the parameter explicitly (e.g. `` `a` must be a number``).
+- **TypeError message** (revised review round 1, code-reviewer F1): the spec leaves wording open. The S2 test asserts `err instanceof TypeError`, then `assert.match(err.message, /\b(?:parameter|argument)\s+[`'"]?a\b/)` and `assert.doesNotMatch(err.message, /\b(?:parameter|argument)\s+[`'"]?b\b/)`. Pinned: the message names the offending parameter as the word `parameter` or `argument` followed by the token `a` (bare, quoted or backticked), and does not name `b` that way. Not pinned: the rest of the wording. The round-0 `/\ba\b/` was dropped because the English article in "must be a number" satisfied it.
 - **Security smoke / boundary inputs**: not added. The ticket's allowed paths and the brief limit the file to one test per scenario; extra boundary cases (null, NaN, oversized) would decide behaviour the ticket does not specify (e.g. whether `NaN` is a number).
 
 ## Red Reasons
@@ -27,3 +27,18 @@ Test-file placement: no existing test covered `add`; new file `test/add.test.mjs
 ## Run
 
 `npm test` (`node --test test/*.test.mjs`): 2 subtests, 1 pass (smoke), 1 fail (`test/add.test.mjs`, import failure). Headless, no human interaction — CI-runnable.
+
+## Review Round 1 — S2 tightening (mutation proof)
+
+Finding F1 (code-reviewer, round 1): the S2 assertion `/\ba\b/` passed on wrong messages. Fixed in `test/add.test.mjs` (assertion above); test titles unchanged; `src/add.mjs` not touched.
+
+Mutation proof: the tightened test file was run (`node --test test/add.test.mjs`) against scratch copies outside the worktree, one `src/add.mjs` variant each:
+
+| variant | TypeError message for `add("2", 3)` | S2 result |
+|---|---|---|
+| current `src/add.mjs` (unmodified copy) | (committed implementation) | ok, pass |
+| wrong argument | ``add: parameter `b` must be a number`` | not ok — "message must name the bad parameter `a`" |
+| no argument | `expected a number` | not ok — "message must name the bad parameter `a`" |
+| both named | ``add: parameter `a` or parameter `b` must be a number`` | not ok — "message must not blame parameter `b`" |
+
+S1 stayed ok in every variant. No implementation change is expected: the current implementation already passes the tightened S2, so it is green rather than red. The expected-red manifest is unchanged (its entries are historical round-0 reds, both now green).
