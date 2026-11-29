@@ -1,5 +1,5 @@
 # Fan-out: conductor test run（T1 → T2，兩個波次）
-base: ba7e8d4    integration branch: integ/conductor-test
+base: 3d16754    integration branch: integ/conductor-test
 mailbox: ../only-test-lanes/_mailbox
 
 **狀態：第 1 波派工中（2026-11-29），第 2 波待開始。** Stage 2 以 `waves` 自動通過（見 Decisions）。
