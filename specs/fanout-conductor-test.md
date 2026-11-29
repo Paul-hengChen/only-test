@@ -2,7 +2,7 @@
 base: 7e43487    integration branch: integ/conductor-test
 mailbox: ../only-test-lanes/_mailbox
 
-**狀態：第 1 波派工中（2026-11-29），第 2 波待開始。** Stage 2 以 `waves` 自動通過（見 Decisions）。
+**狀態：第 1 波已合併進 `integ/conductor-test`（2026-11-29），第 2 波待開始。** t1 以 `--no-ff` 合進（merge `1591076`，零衝突、沒有需審的解衝突），merge-invariants PASS；`npm run build` exit 0；全套 3/3。lane 層 CI：t1 run 46276404238 @ `97e34e5` 綠。Roll-up 第 1 波：t1 2 個 task、hop 7/14、review 退回 1 次（測試缺陷，已修）、證據 2/2。
 
 範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-11-28-conductor-test.md」，2026-11-29，在調節器下開啟）。票面以討論紀錄的裁定 Q1 與票檔 `docs/tickets/T1.md`、`docs/tickets/T2.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-11-28）。兩個 `波次`，各一條 lane：第 1 波 t1（T1），第 2 波 t2（T2，依賴 t1）。每個波次各以一個 PR 合進 `main`（`integ/conductor-test` 在第 1 波合併、刪除後，第 2 波自當時的 `main` 重開同名分支）。本清單不發版。
 
@@ -57,3 +57,8 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-11-29 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（2 張票），核准的 1 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-11-28-conductor-test.md` |
 | 2026-11-29 | 整合者 | 派工前核對（§8b）：render 在沒有 `laneProtocolAddendum` 時讓 lane 讀相對路徑 `docs/lane-protocol.md`，本 repo 沒有這個檔；照人類裁定加 `docs/lane-protocol-addendum.md` 並設 config 鍵。原 base `3d16754` 的 worktree 沒有 addendum 也沒有該 config 鍵，`base:` 改為帶著兩者的 `7e43487`；擁有／禁止欄不變 | 本檔；addendum PR |
 | 2026-11-29 | 人類 | 裁定：加 lane addendum；`docs/tickets/**` 維持禁止，cut 預審時告訴每條 lane 只准原地改自己票檔的 Verification 行與 `status:` 行，收尾各記一列整合者 Decisions；`tasks.md` 遷移與 `.current/_primary/` 一起 commit | 整合者 session（人類貼上的裁定） |
+| 2026-11-29 | 整合者 | t1 cut 預審 `close`（to-lane#3）：spec @ `5d90ffc`；`check --cut` exit 0（2 token、0 越界）；S1、S2 皆有實作 task（T-T1-02），qa T-T1-01。to-lane#3 要 lane 把稽核行日期改成 2026-11-29 是整合者的錯：lane base `7e43487` 上的清單只有 2026-11-28 那列人類列，lane 照它寫的 `Decisions 2026-11-28` 成立（to-lane#4） | t1 信箱 to-integrator#2、#3，to-lane#3、#4 |
+| 2026-11-29 | 整合者 | 接受越界（照 2026-11-29 人類裁定）：t1 原地改 `docs/tickets/T1.md` 兩行 `Verification:`（改成具名測試），`status:` 行未動，其他行未動 | t1 信箱 to-integrator#7；`git diff main...feat/t1-add -- docs/tickets/` |
+| 2026-11-29 | 整合者 | t1 收工回報核對通過並 `close`（to-lane#5）：`feat/t1-add` @ `97e34e5`（13 commit）；`fanout check --base main` 12 檔、唯一越界為上一列；證據 `review_reports/review_T-T1-01.md` 第 2 輪 APPROVED（covers T-T1-01、T-T1-02）；worktree 乾淨；無 pending-tickets；lane 層 CI run 46276404238 @ `97e34e5` 綠。裁判 recommended／optional 三項（S2 斷言比票面略窄；`add` 接受 NaN／Infinity；日後加依賴要 commit lockfile）列在結案報告，不開票 | t1 信箱 to-integrator#7、to-lane#5；`review_reports/review_T-T1-01.md` |
+| 2026-11-29 | 整合者 | 依賴稽核：`npm audit --audit-level=high` 回 `ENOLOCK`——repo 零依賴、沒有 lockfile，沒有可稽核的依賴樹，不算 HIGH／CRITICAL 發現；lane 的裁判兩輪也如此判斷 | merge 後 audit 輸出 |
+| 2026-11-29 | 整合者 | 5b：`integ/conductor-test` 自 `main` @ `20510c8` 開，`--no-ff` 合進 t1（merge `1591076`，零衝突），merge-invariants PASS；build exit 0；本機全套 3/3 | 本檔 |
