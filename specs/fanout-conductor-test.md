@@ -62,3 +62,20 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-11-29 | 整合者 | t1 收工回報核對通過並 `close`（to-lane#5）：`feat/t1-add` @ `97e34e5`（13 commit）；`fanout check --base main` 12 檔、唯一越界為上一列；證據 `review_reports/review_T-T1-01.md` 第 2 輪 APPROVED（covers T-T1-01、T-T1-02）；worktree 乾淨；無 pending-tickets；lane 層 CI run 46276404238 @ `97e34e5` 綠。裁判 recommended／optional 三項（S2 斷言比票面略窄；`add` 接受 NaN／Infinity；日後加依賴要 commit lockfile）列在結案報告，不開票 | t1 信箱 to-integrator#7、to-lane#5；`review_reports/review_T-T1-01.md` |
 | 2026-11-29 | 整合者 | 依賴稽核：`npm audit --audit-level=high` 回 `ENOLOCK`——repo 零依賴、沒有 lockfile，沒有可稽核的依賴樹，不算 HIGH／CRITICAL 發現；lane 的裁判兩輪也如此判斷 | merge 後 audit 輸出 |
 | 2026-11-29 | 整合者 | 5b：`integ/conductor-test` 自 `main` @ `20510c8` 開，`--no-ff` 合進 t1（merge `1591076`，零衝突），merge-invariants PASS；build exit 0；本機全套 3/3 | 本檔 |
+
+## 接手步驟
+（事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
+### 核對 primary
+- 目標分支：main @ 20510c8
+- 目標分支對 origin：一致
+- git status：乾淨
+- worktree：primary（main ← integ/conductor-test @ 1eb3aa6）
+- lane-status：primary（main ← integ/conductor-test @ 1eb3aa6）unreadable
+### 已結案
+- 第 1 波：t1（T1，`add`）合進 `integ/conductor-test`（merge `1591076`），`agc feature finish t1 --shipped` 已跑：lane 紀錄在 `.current/history/2026-11/t1/`，worktree、branch、信箱已拆。沒有未配號的新發現。
+- 第 2 波（t2，T2，`sum`，依賴 t1）尚未開始：已在本清單核准，由調節器開的下一個整合者以 `接手` 接手後用啟動器開始；派工時重做派工前核對（t2 從當時的 `main` 開，要帶著 `src/add.mjs`）。
+### 待人類決定
+- 是否發版：本清單不發版，兩波都合併後由人類決定。
+- agc 缺陷兩項是否回報上游：(1) 沒有 `laneProtocolAddendum` 時，`render` 讓 lane 讀相對路徑 `docs/lane-protocol.md`，非 agc repo 沒有這個檔；(2) lane-protocol 要 batch lane 改自己票檔的 `status:` 與 Verification 行，但票檔不算 lane 的隱含 bookkeeping，`fanout check` 會報越界。
+### 進行中的背景工作
+無
