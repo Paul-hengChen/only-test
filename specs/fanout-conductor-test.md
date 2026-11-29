@@ -1,5 +1,5 @@
 # Fan-out: conductor test run（T1 → T2，兩個波次）
-base: 3d16754    integration branch: integ/conductor-test
+base: 7e43487    integration branch: integ/conductor-test
 mailbox: ../only-test-lanes/_mailbox
 
 **狀態：第 1 波派工中（2026-11-29），第 2 波待開始。** Stage 2 以 `waves` 自動通過（見 Decisions）。
@@ -55,3 +55,5 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-11-28 | 人類 | 波次表：第 1 波 T1；第 2 波 T2，依賴 T1；票檔 T1、T2 與裁定 Q1 | `docs/discussions/2026-11-28-conductor-test.md`（*Approval*），commit `d1cc54c` |
 | 2026-11-29 | 整合者 | Stage 1：兩條 lane、兩個波次；擁有欄互斥，無重劃、無拆票、無共用生成物 | 本檔 |
 | 2026-11-29 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（2 張票），核准的 1 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-11-28-conductor-test.md` |
+| 2026-11-29 | 整合者 | 派工前核對（§8b）：render 在沒有 `laneProtocolAddendum` 時讓 lane 讀相對路徑 `docs/lane-protocol.md`，本 repo 沒有這個檔；照人類裁定加 `docs/lane-protocol-addendum.md` 並設 config 鍵。原 base `3d16754` 的 worktree 沒有 addendum 也沒有該 config 鍵，`base:` 改為帶著兩者的 `7e43487`；擁有／禁止欄不變 | 本檔；addendum PR |
+| 2026-11-29 | 人類 | 裁定：加 lane addendum；`docs/tickets/**` 維持禁止，cut 預審時告訴每條 lane 只准原地改自己票檔的 Verification 行與 `status:` 行，收尾各記一列整合者 Decisions；`tasks.md` 遷移與 `.current/_primary/` 一起 commit | 整合者 session（人類貼上的裁定） |
