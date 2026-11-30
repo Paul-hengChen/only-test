@@ -1,0 +1,6 @@
+# t4-product expected-red manifest (qa-engineer, T-T4-01, 2026-11-30)
+# Reason: src/product.mjs is not built yet (T-T4-02), so test/product.test.mjs
+# fails at import with ERR_MODULE_NOT_FOUND; node:test reports the whole file as
+# one failing subtest and neither scenario test runs.
+test/product.test.mjs | S1 — a list is multiplied
+test/product.test.mjs | S2 — an empty list multiplies to one
