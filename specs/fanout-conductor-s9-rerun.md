@@ -2,7 +2,7 @@
 base: 439915b    integration branch: integ/conductor-s9-rerun
 mailbox: ../only-test-lanes/_mailbox
 
-**狀態：進行中。** 第 1 波 t3（T3）派工中。
+**狀態：進行中。** 第 1 波：t3（T3）合進 `integ/conductor-s9-rerun`（merge `16c05f4`），經 PR 合進 `main`；Roll-up：2 個 task、hop 4/14、review 退回 0 次、證據 2/2；lane 層 CI t3 run 46363118952 @ `b416b68` 綠。第 2 波 t4（T4）待下一個整合者接手。
 
 範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-11-30-conductor-s9-rerun.md」，2026-11-30，在調節器下開啟）。票面以討論紀錄的裁定 Q1 與票檔 `docs/tickets/T3.md`、`docs/tickets/T4.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-11-30）。兩個 `波次`，各一條 lane：第 1 波 t3（T3），第 2 波 t4（T4，依賴 t3）。每個波次各以一個 PR 合進 `main`（`integ/conductor-s9-rerun` 在第 1 波合併、刪除後，第 2 波自當時的 `main` 重開同名分支）。本清單不發版。
 
@@ -56,3 +56,22 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-11-30 | 整合者 | Stage 1：兩條 lane、兩個波次；擁有欄互斥，無重劃、無拆票、無共用生成物 | 本檔 |
 | 2026-11-30 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（2 張票），核准的 1 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-11-30-conductor-s9-rerun.md` |
 | 2026-11-30 | 整合者 | 派工前核對（§8b）：啟動器第 1 波以清單 `base:` 為起點；原 base `8d05b64` 不含本清單，lane 無法滿足 manifest tier 條件 (2)。`base:` 改為帶著本清單的 `439915b`（PR #7 merge）；擁有／禁止欄不變 | 本檔；PR #7 |
+| 2026-11-30 | 整合者 | t3 cut 預審 `close`（to-lane#1）：spec @ `796ee11`；`check --cut` exit 0（2 token、0 越界）；S1、S2 皆有實作 task（T-T3-02），qa T-T3-01 | t3 信箱 to-integrator#1、to-lane#1 |
+| 2026-11-30 | 整合者 | t3 收工回報核對通過並 `close`（to-lane#2）：`feat/t3-multiply` @ `b416b68`（8 commit）；`fanout check --base main` 11 檔、0 越界；證據 `review_reports/review_T-T3-01.md` 第 1 輪 APPROVED（covers T-T3-01、T-T3-02）；worktree 乾淨；無 pending-tickets；`docs/tickets/T3.md` 未動；lane 層 CI run 46363118952 @ `b416b68` 綠。裁判 recommended 一項（沒有測第二個參數非 number，例如 `multiply(3, "4")`；需先加情境）列在結案報告，不開票 | t3 信箱 to-integrator#5、to-lane#2；`review_reports/review_T-T3-01.md` |
+| 2026-11-30 | 整合者 | 5b 第 1 波：`integ/conductor-s9-rerun` 自 `main` @ `736404e` 開，`--no-ff` 合進 t3（merge `16c05f4`，零衝突、沒有需審的解衝突），merge-invariants PASS；build exit 0；`npm audit` 回 `ENOLOCK`（零依賴，同上一份清單）；`agc feature finish t3 --shipped` 已跑；t3 視窗以 `lane-launch --close-finished` 關閉 | 本檔 |
+
+## 接手步驟
+（事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
+### 核對 primary
+- 目標分支：main @ 736404e
+- 目標分支對 origin：一致
+- git status：乾淨
+- worktree：primary（main ← integ/conductor-s9-rerun @ 3ce4c59）
+- lane-status：primary（main ← integ/conductor-s9-rerun @ 3ce4c59）unreadable
+### 已結案
+- 第 1 波：t3（T3，`multiply`）合進 `integ/conductor-s9-rerun`（merge `16c05f4`），`agc feature finish t3 --shipped` 已跑：lane 紀錄在 `.current/history/2026-11/t3/`，worktree、branch、信箱已拆，視窗已關。沒有未配號的新發現。
+### 待人類決定
+- 是否發版：本清單不發版，由人類決定。
+- 票檔 `docs/tickets/T3.md` 的 `status:` 行仍是 `not started`（lane 未改、整合者不改票），是否要更新。
+### 進行中的背景工作
+無
