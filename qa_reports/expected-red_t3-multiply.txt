@@ -1,0 +1,6 @@
+# t3-multiply expected-red manifest (qa-engineer, T-T3-01, 2026-11-30)
+# Reason: src/multiply.mjs is not built yet (T-T3-02), so test/multiply.test.mjs
+# fails at import with ERR_MODULE_NOT_FOUND; node:test reports the whole file as
+# one failing subtest and neither scenario test runs.
+test/multiply.test.mjs | S1 — two numbers are multiplied
+test/multiply.test.mjs | S2 — a non-number is refused
