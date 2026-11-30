@@ -2,3 +2,4 @@
 {"ts":"2026-11-30T06:19:13.298Z","feature":"t4-product","agent_id":"pm","dispatch_mechanism":"inline","dispatch_mechanism_tier":"opus"}
 {"ts":"2026-11-30T06:19:42.568Z","feature":"t4-product","agent_id":"qa-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
 {"ts":"2026-11-30T06:20:21.673Z","feature":"t4-product","agent_id":"qa-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
+{"ts":"2026-11-30T06:21:11.420Z","feature":"t4-product","agent_id":"sr-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
