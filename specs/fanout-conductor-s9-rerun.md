@@ -1,5 +1,5 @@
 # Fan-out: conductor S9 re-run（T3 → T4，兩個波次）
-base: 8d05b64    integration branch: integ/conductor-s9-rerun
+base: 439915b    integration branch: integ/conductor-s9-rerun
 mailbox: ../only-test-lanes/_mailbox
 
 **狀態：進行中。** 第 1 波 t3（T3）派工中。
@@ -55,3 +55,4 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-11-30 | 人類 | 波次表：第 1 波 T3；第 2 波 T4，依賴 T3；票檔 T3、T4 與裁定 Q1 | `docs/discussions/2026-11-30-conductor-s9-rerun.md`（*Approval*），commit `fe63cca` |
 | 2026-11-30 | 整合者 | Stage 1：兩條 lane、兩個波次；擁有欄互斥，無重劃、無拆票、無共用生成物 | 本檔 |
 | 2026-11-30 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（2 張票），核准的 1 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-11-30-conductor-s9-rerun.md` |
+| 2026-11-30 | 整合者 | 派工前核對（§8b）：啟動器第 1 波以清單 `base:` 為起點；原 base `8d05b64` 不含本清單，lane 無法滿足 manifest tier 條件 (2)。`base:` 改為帶著本清單的 `439915b`（PR #7 merge）；擁有／禁止欄不變 | 本檔；PR #7 |
