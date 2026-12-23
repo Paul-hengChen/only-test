@@ -1,1 +1,4 @@
 {"ts":"2026-12-23T11:13:29.474Z","feature":"t7-greet-all","agent_id":"pm","dispatch_mechanism":"task","dispatch_mechanism_tier":"sonnet"}
+{"ts":"2026-12-23T11:14:23.435Z","feature":"t7-greet-all","agent_id":"pm","dispatch_mechanism":"inline","dispatch_mechanism_tier":"opus"}
+{"ts":"2026-12-23T11:14:50.514Z","feature":"t7-greet-all","agent_id":"qa-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
+{"ts":"2026-12-23T11:15:23.260Z","feature":"t7-greet-all","agent_id":"qa-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
