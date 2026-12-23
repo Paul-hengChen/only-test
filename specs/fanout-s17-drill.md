@@ -1,5 +1,5 @@
 # Fan-out: unattended-mode drill（T5、T6 → T7，兩個波次）
-base: f69541e    integration branch: integ/s17-drill
+base: 5a99c8c    integration branch: integ/s17-drill
 target: main
 mailbox: ../only-test-lanes/_mailbox
 
@@ -57,3 +57,4 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-23 | 人類 | 波次表：第 1 波 T5、T6；第 2 波 T7，依賴 T5；票檔 T5、T6、T7 與裁定 Q1、Q2 | `docs/discussions/2026-12-23-s17-drill.md`（*Approval*），commit `437363c` |
 | 2026-12-23 | 整合者 | Stage 1：三條 lane、兩個波次；擁有欄互斥，無重劃、無拆票、無共用生成物 | 本檔 |
 | 2026-12-23 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（3 張票），核准的 1 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-12-23-s17-drill.md` |
+| 2026-12-23 | 整合者 | 派工前核對：`base:` 由 `f69541e`（不含本清單，lane 無法滿足 manifest tier 條件 (2)）改為帶著本清單的 `5a99c8c`；Lanes 表不變 | 本檔 |
