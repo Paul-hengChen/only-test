@@ -1,1 +1,2 @@
 {"ts":"2026-12-23T10:47:59.866Z","feature":"t5-greet","agent_id":"pm","dispatch_mechanism":"inline","dispatch_mechanism_tier":"opus"}
+{"ts":"2026-12-23T10:53:35.528Z","feature":"t5-greet","agent_id":"pm","dispatch_mechanism":"task","dispatch_mechanism_tier":"sonnet"}
