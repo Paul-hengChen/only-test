@@ -1,0 +1,4 @@
+# t7-greet-all expected-red manifest (qa-engineer, T-T7-01, 2026-12-23)
+# Reason: src/greet-all.mjs is not built yet (T-T7-02), so the file fails at import with
+# ERR_MODULE_NOT_FOUND; node:test reports it as one failure under the file name.
+test/greet-all.test.mjs | S1 — one greeting for each name
