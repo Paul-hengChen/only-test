@@ -3,7 +3,7 @@ base: 5a99c8c    integration branch: integ/s17-drill
 target: main
 mailbox: ../only-test-lanes/_mailbox
 
-**狀態：進行中 2026-12-23。** 第 1 波：t5（T5）、t6（T6）；第 2 波：t7（T7）。
+**狀態：進行中 2026-12-23，下一波是第 2 波：t7（T7）。** 第 1 波完成：t5（T5，merge `5a0bc0e`）、t6（T6，merge `3ca588f`）合進 `integ/s17-drill`，經 PR 合進 `main`；Roll-up：t5 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；t6 6 個 task、hop 4/14、review 退回 0 次、證據 6/6；lane 層 CI t5 run 51315304311、t6 run 51316989335 綠。
 
 範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-12-23-s17-drill.md」，2026-12-23，在調節器下開啟，無人值守模式：`unattendedAfterMinutes` 1、`prAutoMerge` true、`waveDoneAt` 預設 `merged`）。票面以討論紀錄的裁定 Q1、Q2 與票檔 `docs/tickets/T5.md`、`docs/tickets/T6.md`、`docs/tickets/T7.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-12-23）。一張票一條 lane。每個波次各以一個 PR 合進 `main`；`integ/s17-drill` 在第 1 波合併、刪除後，第 2 波自當時的 `main` 重開同名分支。本清單不發版。
 
@@ -64,3 +64,24 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-23 | 整合者 | t5 cut 預審 `close`（to-lane#2）：spec @ `fa6b609`；`check --cut` exit 0（1 票、3 token、0 越界）；S1、S2 皆有實作 task（T-T5-02），qa T-T5-01 | t5 信箱 to-integrator#2、to-lane#2 |
 | 2026-12-23 | 整合者 | t5 收工回報核對通過並 `close`（to-lane#3）：`feat/t5-greet` @ `64bc22f`；`fanout check --base integ/s17-drill` 14 檔、0 越界；證據 `review_reports/review_T-T5-01.md` 第 1 輪 APPROVED（covers T-T5-01、T-T5-02）；worktree 乾淨；無 pending-tickets；lane 層 CI run 51315304311 綠。裁判 optional 一項（沒有測試鎖定資料檔路徑相對於模組，實作本身正確）列在結案報告，不開票 | t5 信箱 to-integrator#3、to-lane#3；`review_reports/review_T-T5-01.md` |
 | 2026-12-23 | 整合者 | t6 收工回報核對通過並 `close`（to-lane#2）：`feat/t6-csv-table` @ `de51d95`；`fanout check` 21 檔、0 越界；證據 `review_reports/review_T-T6-01.md` 第 1 輪 APPROVED（covers T-T6-01..06）；worktree 乾淨；無 pending-tickets；lane 層 CI run 51316989335 綠。裁判 recommended 兩項（沒有測試鎖定數字照十進位逐位比較；輸出接 `head` 這類提早關閉的程式時以 EPIPE trace 結束）與 optional 一項（標準輸入是目錄時不印、exit 0）列在結案報告，不開票 | t6 信箱 to-integrator#2、to-lane#2；`review_reports/review_T-T6-01.md` |
+| 2026-12-23 | 整合者 | 5b 第 1 波：`integ/s17-drill` 以 `--no-ff` 合進 t5（merge `5a0bc0e`）、t6（merge `3ca588f`），零衝突、沒有需審的解衝突；兩次 merge-invariants 都 PASS；build exit 0；`npm audit` 回 `ENOLOCK`（零依賴）；整合層 CI run 51317099542 @ `3ca588f` 綠；`agc feature finish --shipped` 已跑 t5、t6，視窗以 `lane-launch --close-finished` 關閉 | 本檔 |
+
+## 接手步驟
+（事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
+### 核對 primary
+- 目標分支：main @ c0ee943
+- 目標分支對 origin：一致
+- git status：乾淨
+- worktree：primary（main ← integ/s17-drill @ 401017b）
+- lane-status：primary（main ← integ/s17-drill @ 401017b）unreadable
+### 已結案
+- 第 1 波：t5（T5，`greet`）、t6（T6，CSV 轉 Markdown 表格的指令）合進 `integ/s17-drill`，經第 1 波的 PR 合進 `main`；lane 紀錄在 `.current/history/2026-12/t5/`、`.current/history/2026-12/t6/`。沒有未配號的新發現，沒有停下的票。
+- 第 2 波：t7（T7，`greetAll`）還沒開。它相依的 `greet` 在 `src/greet.mjs`，具名 export。
+### 待人類決定
+- T5 的代理裁決（Decisions 表的 `代理` 列：T5 可以新增 `src/default-name.json`）等人類追認或推翻；不擋第 2 波。推翻的做法寫在該列的「改回」。
+- 本次執行沒有把任何 PR 當成人類的回答。
+- 裁判的建議，都不擋合併、沒有開票：T5 沒有測試鎖定資料檔路徑相對於模組；T6 沒有測試鎖定數字照十進位逐位比較、輸出接提早關閉的程式時以 EPIPE trace 結束、標準輸入是目錄時不印且 exit 0。
+- `CLAUDE.md`、`AGENTS.md`、`.antigravityrules` 的 agc 版本戳記是 5.0.0，安裝版是 6.0.1，是否要更新。
+- 是否發版：本清單不發版，由人類決定。
+### 進行中的背景工作
+無
