@@ -1,1 +1,5 @@
 {"ts":"2026-12-23T10:49:33.138Z","feature":"t6-csv-table","agent_id":"pm","dispatch_mechanism":"task","dispatch_mechanism_tier":"sonnet"}
+{"ts":"2026-12-23T10:50:17.461Z","feature":"t6-csv-table","agent_id":"pm","dispatch_mechanism":"inline","dispatch_mechanism_tier":"opus"}
+{"ts":"2026-12-23T10:51:05.686Z","feature":"t6-csv-table","agent_id":"qa-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
+{"ts":"2026-12-23T11:00:51.046Z","feature":"t6-csv-table","agent_id":"qa-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}
+{"ts":"2026-12-23T11:01:15.427Z","feature":"t6-csv-table","agent_id":"qa-engineer","dispatch_mechanism":"task","dispatch_mechanism_tier":"opus"}

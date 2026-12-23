@@ -1,0 +1,84 @@
+# t6-csv-table expected-red manifest (qa-engineer, T-T6-01 to T-T6-03, 2026-12-23)
+
+# Reason: src/csv.mjs is not built yet (T-T6-04), so the file fails at import with
+# ERR_MODULE_NOT_FOUND; node:test reports the whole file as one failing subtest.
+test/csv.test.mjs | S2 — quoted fields keep delimiters and unescape doubled quotes
+test/csv.test.mjs | S2 — an empty quoted field is an empty field
+test/csv.test.mjs | S2 — text after a closing quote is appended as written
+test/csv.test.mjs | S2 — a quote inside an unquoted field is ordinary text
+test/csv.test.mjs | S3 — a line break inside a quoted field is field content
+test/csv.test.mjs | S3 — a CRLF inside a quoted field is returned as LF
+test/csv.test.mjs | S4 — an unclosed quote names the line where the field starts
+test/csv.test.mjs | S4 — lines inside earlier quoted fields count
+test/csv.test.mjs | S4 — a lone or doubled quote at the end of the input leaves the field open
+test/csv.test.mjs | S6 — byte order mark, CRLF line ends and the final line break are dropped
+test/csv.test.mjs | S6 — a byte order mark before a quoted field does not unquote it
+test/csv.test.mjs | S6 — a missing final line break changes nothing
+test/csv.test.mjs | S6 — only the final line break is dropped, a blank line is a record
+test/csv.test.mjs | S6 — empty input has no records
+test/csv.test.mjs | S6 — a carriage return without a line feed is ordinary text
+test/csv.test.mjs | S10 — another delimiter splits the fields and a comma stays
+test/csv.test.mjs | S10 — tab, pipe and dot work as delimiters
+
+# Reason: src/table.mjs is not built yet (T-T6-05), so the file fails at import with
+# ERR_MODULE_NOT_FOUND; node:test reports the whole file as one failing subtest.
+test/table.test.mjs | S1 — header, separator and rows
+test/table.test.mjs | S1 — a header without rows gives two lines, no rows give no output
+test/table.test.mjs | S1 — the input rows are not changed
+test/table.test.mjs | S3 — every kind of line break in a cell becomes <br>
+test/table.test.mjs | S5 — every pipe is escaped, in header and rows
+test/table.test.mjs | S5 — backslashes are not escaped
+test/table.test.mjs | S7 — short rows are filled with empty cells
+test/table.test.mjs | S7 — a long row is refused with its number, the header being row 1
+test/table.test.mjs | S8 — left, right and center set the separator cells
+test/table.test.mjs | S8 — a column without an entry stays unaligned
+test/table.test.mjs | S8 — alignments apply to the output columns
+test/table.test.mjs | S8 — unknown and surplus alignments are refused
+test/table.test.mjs | S9 — chosen columns in the given order
+test/table.test.mjs | S9 — a repeated name repeats the column, a double header means its first
+test/table.test.mjs | S9 — a name that does not match exactly is refused
+test/table.test.mjs | S11 — numbers sort by value and equal values keep their order both ways
+test/table.test.mjs | S11 — sign, fraction, exponent and surrounding spaces are read as numbers
+test/table.test.mjs | S11 — differently written equal numbers keep their order both ways
+test/table.test.mjs | S11 — other cells follow the numbers in code unit order
+test/table.test.mjs | S11 — a missing cell in a short row sorts as an empty cell
+test/table.test.mjs | S11 — the sort column need not be shown, a double header means its first
+test/table.test.mjs | S11 — an unknown sort column is named without the minus
+test/table.test.mjs | S12 — a long cell keeps its first characters and an ellipsis
+test/table.test.mjs | S12 — an escaped pipe or line break is never cut in half
+test/table.test.mjs | S12 — the width counts code points
+test/table.test.mjs | S12 — header cells are cut after columns are looked up
+test/table.test.mjs | S12 — sorting uses the whole cell, not the cut one
+
+# Reason: src/table-cli.mjs is not built yet (T-T6-06), so every child process ends with
+# exit status 1 and a module-not-found trace on stderr; each test is red on its own.
+test/table-cli.test.mjs | S1 — header and rows
+test/table-cli.test.mjs | S1 — a header alone prints two lines and an empty file prints nothing
+test/table-cli.test.mjs | S2 — quoted fields
+test/table-cli.test.mjs | S3 — a line break inside a quoted field
+test/table-cli.test.mjs | S4 — an unclosed quote is refused
+test/table-cli.test.mjs | S5 — pipes are escaped
+test/table-cli.test.mjs | S6 — Windows line ends, a final line break and a byte order mark
+test/table-cli.test.mjs | S6 — the byte order mark is not part of the first column name
+test/table-cli.test.mjs | S7 — short rows are filled, long rows are refused
+test/table-cli.test.mjs | S8 — alignment
+test/table-cli.test.mjs | S8 — center, a missing entry and a surplus entry
+test/table-cli.test.mjs | S9 — chosen columns
+test/table-cli.test.mjs | S9 — column names are not trimmed
+test/table-cli.test.mjs | S10 — another delimiter
+test/table-cli.test.mjs | S10 — an empty delimiter and a quote are refused
+test/table-cli.test.mjs | S10 — a line break as delimiter is refused
+test/table-cli.test.mjs | S10 — a hyphen is taken as the value of the option
+test/table-cli.test.mjs | S11 — sorted rows
+test/table-cli.test.mjs | S12 — long cells are cut
+test/table-cli.test.mjs | S12 — a width that is not a positive integer is refused
+test/table-cli.test.mjs | S13 — standard input
+test/table-cli.test.mjs | S13 — options apply to standard input
+test/table-cli.test.mjs | S13 — a large input is read and printed whole
+test/table-cli.test.mjs | S14 — missing and unreadable input
+test/table-cli.test.mjs | S14 — a second file name prints the usage line
+test/table-cli.test.mjs | S14 — short options and --name=value are unknown options
+test/table-cli.test.mjs | S14 — an option without a value is named
+test/table-cli.test.mjs | S14 — a directory cannot be read
+test/table-cli.test.mjs | S14 — arguments are checked first, then option values, then the file
+test/table-cli.test.mjs | S8 S9 S10 S11 S12 — all options together, before the file, the last repeat winning
