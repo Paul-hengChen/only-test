@@ -35,3 +35,10 @@ The test was run outside the repo against copies of `src/`, each with one varian
 | calls `greet` but returns a copied template | fail |
 | greets the first name only | fail |
 | greets in reverse order | fail |
+
+## Run
+
+On the committed tree with no untracked files:
+
+- `npm run build`: exit 0.
+- `npm test`: 86 tests, 85 pass, 1 fail, exit 1. The failure is `test/greet-all.test.mjs` (import error above); every other test passes.
