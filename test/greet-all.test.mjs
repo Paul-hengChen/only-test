@@ -23,8 +23,6 @@ function greetingsWithMarkedGreet(t) {
   return JSON.parse(output);
 }
 
-// The returned list alone cannot tell greet from a copied "Hello, " template,
-// so the second assertion swaps src/greet.mjs for a marked one in a copy of src/.
 test("S1 — one greeting for each name", (t) => {
   assert.deepEqual(greetAll(["Ada", "Grace"]), ["Hello, Ada", "Hello, Grace"]);
   assert.deepEqual(greetingsWithMarkedGreet(t), [

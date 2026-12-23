@@ -12,7 +12,7 @@ No `command` or `device-or-person` scenarios, no `## Added during build` scenari
 
 Test-file placement: no existing test covers `greetAll`; the new file is the one the dispatch brief pre-authorized.
 
-The ticket's S1 line still reads `Verification: automated test`: the ticket file is outside the files this dispatch may write. The line to put there is `Verification: test test/greet-all.test.mjs — S1 — one greeting for each name`.
+The ticket's S1 `Verification:` line names this test.
 
 ## Open Interface Details
 
