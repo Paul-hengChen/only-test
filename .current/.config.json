@@ -5,5 +5,8 @@
   "cutApprovalAutoTier": {
     "manifest": true
   },
-  "laneProtocolAddendum": "docs/lane-protocol-addendum.md"
+  "laneProtocolAddendum": "docs/lane-protocol-addendum.md",
+  "prHost": "github",
+  "prAutoMerge": true,
+  "unattendedAfterMinutes": 1
 }
