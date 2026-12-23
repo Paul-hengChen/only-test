@@ -1,0 +1,59 @@
+# Fan-out: unattended-mode drill（T5、T6 → T7，兩個波次）
+base: f69541e    integration branch: integ/s17-drill
+target: main
+mailbox: ../only-test-lanes/_mailbox
+
+**狀態：進行中 2026-12-23。** 第 1 波：t5（T5）、t6（T6）；第 2 波：t7（T7）。
+
+範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-12-23-s17-drill.md」，2026-12-23，在調節器下開啟，無人值守模式：`unattendedAfterMinutes` 1、`prAutoMerge` true、`waveDoneAt` 預設 `merged`）。票面以討論紀錄的裁定 Q1、Q2 與票檔 `docs/tickets/T5.md`、`docs/tickets/T6.md`、`docs/tickets/T7.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-12-23）。一張票一條 lane。每個波次各以一個 PR 合進 `main`；`integ/s17-drill` 在第 1 波合併、刪除後，第 2 波自當時的 `main` 重開同名分支。本清單不發版。
+
+## 派工前核對（整合者，2026-12-23）
+- `main` = `origin/main` = `f69541e`；`git worktree list` 只有 primary；`git status` 乾淨；`feat/t5-*`、`feat/t6-*`、`feat/t7-*`、`integ/s17-drill` 本機與 `origin` 都不存在；沒有開著的 PR。
+- primary 沒有 handoff；drift 檢查回報「task list exists but handoff state is missing」，與前兩份清單相同，屬預期，不 sync。
+- `.current/.config.json`：`cutApprovalAutoTier` = `{ "manifest": true }`；`laneProtocolAddendum` = `docs/lane-protocol-addendum.md`（存在、已追蹤）；沒有 `knowledge`、`laneLaunchLimit`（預設 3）、`sisterRepos`。
+- build = `npm run build`（沒有 tracked 產物）；全套 = `npm test`，在 `main` 上 9/9 綠；CI 在 `feat/**`、`integ/**`、`docs/**`、`main` push 與對 `main` 的 PR 觸發。
+- 沒有共用生成物。三條 lane 擁有的 `src/`、`test/` 檔全是新檔，沒有既有測試讀它們，因此沒有「需要更新基準」的檔。
+- `check-tickets.mjs`：3 個票檔、17 個情境、0 個問題。
+
+## Lanes
+| lane | 票 | branch | worktree | 擁有 | 禁止 | 範圍切線 | 相依 | 波次 | approval |
+|---|---|---|---|---|---|---|---|---|---|
+| t5 | T5 | feat/t5-greet | ../only-test-lanes/t5 | `src/greet.mjs`（新）、`test/greet.test.mjs`（新）、`specs/t5-*.md`、`.current/t5/**`、`qa_reports/*T5*`、`qa_reports/*t5*`、`review_reports/*T5*`、`review_reports/*t5*` | `src/add.mjs`、`src/sum.mjs`、`src/multiply.mjs`、`src/product.mjs`、`src/table.mjs`、`src/csv.mjs`、`src/table-cli.mjs`、`src/greet-all.mjs`；`test/add.test.mjs`、`test/sum.test.mjs`、`test/multiply.test.mjs`、`test/product.test.mjs`、`test/smoke.test.mjs`、`test/table.test.mjs`、`test/csv.test.mjs`、`test/table-cli.test.mjs`、`test/greet-all.test.mjs`；`docs/discussions/**`、`docs/tickets/T6.md`、`docs/tickets/T7.md`；`specs/fanout-*.md`；`.github/**`；`package.json`、`tasks.md`、`README.md`、`AGENTS.md`、`CLAUDE.md`、`.antigravityrules`；`.current/.config.json` | 做：T5 的 S1–S2，具名 export `greet`。不做：`greetAll`（T7）；任何依賴或 `package.json` 變動 | 無 | 1 | — |
+| t6 | T6 | feat/t6-csv-table | ../only-test-lanes/t6 | `src/table.mjs`（新）、`src/csv.mjs`（新）、`src/table-cli.mjs`（新）、`test/table.test.mjs`（新）、`test/csv.test.mjs`（新）、`test/table-cli.test.mjs`（新）、`specs/t6-*.md`、`.current/t6/**`、`qa_reports/*T6*`、`qa_reports/*t6*`、`review_reports/*T6*`、`review_reports/*t6*` | `src/add.mjs`、`src/sum.mjs`、`src/multiply.mjs`、`src/product.mjs`、`src/greet.mjs`、`src/greet-all.mjs`；`test/add.test.mjs`、`test/sum.test.mjs`、`test/multiply.test.mjs`、`test/product.test.mjs`、`test/smoke.test.mjs`、`test/greet.test.mjs`、`test/greet-all.test.mjs`；`docs/discussions/**`、`docs/tickets/T5.md`、`docs/tickets/T7.md`；`specs/fanout-*.md`；`.github/**`；`package.json`、`tasks.md`、`README.md`、`AGENTS.md`、`CLAUDE.md`、`.antigravityrules`；`.current/.config.json` | 做：T6 的 S1–S14，`node src/table-cli.mjs <file> [options]`；測試要用的 CSV 在測試裡寫到系統暫存目錄，不新增 fixture 檔。不做：任何依賴或 `package.json` 變動 | 無 | 1 | — |
+| t7 | T7 | feat/t7-greet-all | ../only-test-lanes/t7 | `src/greet-all.mjs`（新）、`test/greet-all.test.mjs`（新）、`specs/t7-*.md`、`.current/t7/**`、`qa_reports/*T7*`、`qa_reports/*t7*`、`review_reports/*T7*`、`review_reports/*t7*` | `src/add.mjs`、`src/sum.mjs`、`src/multiply.mjs`、`src/product.mjs`、`src/greet.mjs`、`src/table.mjs`、`src/csv.mjs`、`src/table-cli.mjs`；`test/add.test.mjs`、`test/sum.test.mjs`、`test/multiply.test.mjs`、`test/product.test.mjs`、`test/smoke.test.mjs`、`test/greet.test.mjs`、`test/table.test.mjs`、`test/csv.test.mjs`、`test/table-cli.test.mjs`；`docs/discussions/**`、`docs/tickets/T5.md`、`docs/tickets/T6.md`；`specs/fanout-*.md`；`.github/**`；`package.json`、`tasks.md`、`README.md`、`AGENTS.md`、`CLAUDE.md`、`.antigravityrules`；`.current/.config.json` | 做：T7 的 S1，具名 export `greetAll`，用 `src/greet.mjs` 的 `greet`、不改它。不做：改 `greet`；任何依賴或 `package.json` 變動 | t5 | 2 | — |
+
+## 所有權重劃（相對於 lane-protocol 預設）
+- 無重劃、無拆票。三條 lane 的擁有欄互斥，都等於票的 allowed paths 加上該 lane 自己的記帳檔。
+- 每條 lane 可以改自己的票檔，只限 lane-protocol §3 列的五個部分；別條 lane 的票檔列在禁止欄。
+
+### 交給 lane 的 PM（寫進 cut）
+- 三條都是批次 lane，規則照 lane-protocol §3 *批次 lane*。`approval` 留空：cut 經整合者信箱預審 `close` 後走憲法 §3.1 manifest tier，稽核句寫 `cut-approved: manifest-tier (specs/fanout-s17-drill.md, Decisions <核准該 cut 的 Decisions 列日期>)`。
+- 一個 feature、一次 cut，寫在 `specs/<lane>-*.md`；每個 AC 都要有實作 task，不只 qa task。cut 預審的信件 `type: proposal`，`re:` 含 `cut`（例如 `re: cut t6`）。
+- task id 用 `T-<票號>-NN`（例如 `T-T6-01`）；報告檔名帶票號或 lane 名，兩條同波的 lane 才不會撞名。
+- 禁止 `git commit --amend`；收工前確認證據檔沒有絕對路徑。
+
+## 完成定義 → 票
+| 完成定義條目 | 由哪張票讓它成立 | 同一波？ |
+|---|---|---|
+| `greet` 用給定的名字；沒給名字時用資料檔的預設名字（T5 S1–S2） | t5（T5；派工方式照裁定 Q2） | ✓（第 1 波） |
+| CSV 轉 Markdown 表格的指令（T6 S1–S14） | t6（T6） | ✓（第 1 波） |
+| `greetAll` 用 `greet` 逐一問候（T7 S1） | t7（T7） | ✓（第 2 波） |
+| 每波合併後全套 CI 綠 | 整合者（5b） | ✓ |
+
+## 整合後（整合者自己的 commit／接線）
+- 沒有接線票。不發版。
+- 第 1 波 PR 合併後，整合者向調節器回報 wave-done；第 2 波由調節器開的下一個整合者以 `接手` 啟動。
+
+## 合併順序
+1. 第 1 波：`integ/s17-drill` 自 `main` 開（無人值守模式下，第一列代理裁決寫入前就開）← `--no-ff` t5 → `--no-ff` t6，每次 merge 後跑 merge-invariants → build、CI、記帳、`finish`（`--shipped --base integ/s17-drill`）→ PR、auto-merge。
+2. 第 2 波：`integ/s17-drill` 自當時的 `main` 重開 ← `--no-ff` t7 → 同上。
+
+## Dispatch pins
+- t5、t6、t7：無 pin。
+
+## Decisions
+| 日期 | 裁決者 | 內容 | 出處 |
+|---|---|---|---|
+| 2026-12-23 | 人類 | 波次表：第 1 波 T5、T6；第 2 波 T7，依賴 T5；票檔 T5、T6、T7 與裁定 Q1、Q2 | `docs/discussions/2026-12-23-s17-drill.md`（*Approval*），commit `437363c` |
+| 2026-12-23 | 整合者 | Stage 1：三條 lane、兩個波次；擁有欄互斥，無重劃、無拆票、無共用生成物 | 本檔 |
+| 2026-12-23 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（3 張票），核准的 1 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-12-23-s17-drill.md` |
