@@ -1,0 +1,6 @@
+# t5-greet expected-red manifest (qa-engineer, T-T5-01, 2026-12-23)
+# Reason: src/greet.mjs is not built yet (T-T5-02), so test/greet.test.mjs
+# fails at import with ERR_MODULE_NOT_FOUND; node:test reports the whole file as
+# one failing subtest and neither scenario test runs.
+test/greet.test.mjs | S1 — greets the given name
+test/greet.test.mjs | S2 — the default name comes from the data file
