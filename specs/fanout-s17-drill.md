@@ -3,7 +3,7 @@ base: 5a99c8c    integration branch: integ/s17-drill
 target: main
 mailbox: ../only-test-lanes/_mailbox
 
-**狀態：進行中 2026-12-23，兩個波次都已完成，沒有下一波；等人類追認或推翻 T5 的代理裁決後結案。** 第 2 波完成：t7（T7，merge `1939e66`）合進 `integ/s17-drill`，經 PR 合進 `main`；Roll-up：t7 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；CI lane 層 run 51319578092、整合層 run 51319691497 綠。第 1 波完成：t5（T5，merge `5a0bc0e`）、t6（T6，merge `3ca588f`）合進 `integ/s17-drill`，經 PR 合進 `main`；Roll-up：t5 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；t6 6 個 task、hop 4/14、review 退回 0 次、證據 6/6；lane 層 CI t5 run 51315304311、t6 run 51316989335 綠。
+**狀態：已結案 2026-12-24。兩個波次都已完成，沒有下一波；T5 的代理裁決已由人類追認（2026-12-24）。** 第 2 波完成：t7（T7，merge `1939e66`）合進 `integ/s17-drill`，經 PR 合進 `main`；Roll-up：t7 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；CI lane 層 run 51319578092、整合層 run 51319691497 綠。第 1 波完成：t5（T5，merge `5a0bc0e`）、t6（T6，merge `3ca588f`）合進 `integ/s17-drill`，經 PR 合進 `main`；Roll-up：t5 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；t6 6 個 task、hop 4/14、review 退回 0 次、證據 6/6；lane 層 CI t5 run 51315304311、t6 run 51316989335 綠。
 
 範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-12-23-s17-drill.md」，2026-12-23，在調節器下開啟，無人值守模式：`unattendedAfterMinutes` 1、`prAutoMerge` true、`waveDoneAt` 預設 `merged`）。票面以討論紀錄的裁定 Q1、Q2 與票檔 `docs/tickets/T5.md`、`docs/tickets/T6.md`、`docs/tickets/T7.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-12-23）。一張票一條 lane。每個波次各以一個 PR 合進 `main`；`integ/s17-drill` 在第 1 波合併、刪除後，第 2 波自當時的 `main` 重開同名分支。本清單不發版。
 
@@ -73,19 +73,18 @@ mailbox: ../only-test-lanes/_mailbox
 ## 接手步驟
 （事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
 ### 核對 primary
-- 目標分支：main @ da55749
+- 目標分支：main @ b457137
 - 目標分支對 origin：一致
 - git status：乾淨
-- worktree：primary（main ← integ/s17-drill @ 2334393）
-- lane-status：primary（main ← integ/s17-drill @ 2334393）unreadable
+- worktree：primary（main ← integ/s17-drill @ e42d110）
+- lane-status：primary（main ← integ/s17-drill @ e42d110）unreadable
 ### 已結案
-- 第 2 波：t7（T7，`greetAll`）合進 `integ/s17-drill`，經第 2 波的 PR 合進 `main`；lane 紀錄在 `.current/history/2026-12/t7/`。
-- 第 1 波：t5（T5，`greet`）、t6（T6，CSV 轉 Markdown 表格的指令）已在 `main`；lane 紀錄在 `.current/history/2026-12/t5/`、`.current/history/2026-12/t6/`。
-- 三張票都是 `done`；沒有未配號的新發現，沒有停下的票，這份清單沒有下一波。
+- 第 1 波：t5（T5，`greet`）、t6（T6，CSV 轉 Markdown 表格的指令）；第 2 波：t7（T7，`greetAll`）。都已在 `main`（PR #13、#14）；lane 紀錄在 `.current/history/2026-12/t5/`、`t6/`、`t7/`。
+- 三張票都是 `done`；沒有停下的票，沒有未配號的新發現。
+- T5 的代理裁決（可以新增 `src/default-name.json`，內容 `{"name":"world"}`）由人類在 2026-12-24 追認，見 Decisions 表最後一列；沒有未答的裁決。
 ### 待人類決定
-- T5 的代理裁決（Decisions 表的 `代理` 列：T5 可以新增 `src/default-name.json`，內容 `{"name":"world"}`）等人類追認或推翻；該檔已合進 `main`，推翻的做法寫在該列的「改回」。整合者建議追認。有回答之後這份清單才能結案。
 - 本次執行沒有把任何 PR 當成人類的回答。
-- 裁判的建議，都不擋合併、沒有開票：T5 沒有測試鎖定資料檔路徑相對於模組；T6 沒有測試鎖定數字照十進位逐位比較、輸出接提早關閉的程式時以 EPIPE trace 結束、標準輸入是目錄時不印且 exit 0；T7 沒有情境決定空清單、undefined 元素、字串引數的行為，測試 helper 與 `test/greet.test.mjs` 的幾乎重複。
+- 裁判的建議，都不擋合併、沒有開票，要不要開票由人類決定：T5 沒有測試鎖定資料檔路徑相對於模組；T6 沒有測試鎖定數字照十進位逐位比較、輸出接提早關閉的程式時以 EPIPE trace 結束、標準輸入是目錄時不印且 exit 0；T7 沒有情境決定空清單、undefined 元素、字串引數的行為，測試 helper 與 `test/greet.test.mjs` 的幾乎重複。
 - `CLAUDE.md`、`AGENTS.md`、`.antigravityrules` 的 agc 版本戳記是 5.0.0，安裝版是 6.0.1，是否要更新。
 - 是否發版：本清單不發版，由人類決定。
 ### 進行中的背景工作
