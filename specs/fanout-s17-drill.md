@@ -68,6 +68,7 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-23 | 整合者 | t7 cut 預審 `close`（to-lane#1）：spec @ `b4b9352`；`check --cut` exit 0（1 票、2 token、0 越界）；S1 有實作 task（T-T7-02），qa T-T7-01 | t7 信箱 to-integrator#1、to-lane#1 |
 | 2026-12-23 | 整合者 | t7 收工回報核對通過並 `close`（to-lane#2）：`feat/t7-greet-all` @ `2cf48fe`；`fanout check` 13 檔、0 越界；證據 `review_reports/review_T-T7-01.md` 第 1 輪 APPROVED（covers T-T7-01、T-T7-02）；worktree 乾淨；無 pending-tickets；lane 層 CI run 51319578092 綠。裁判 optional 兩項（沒有情境決定空清單、undefined 元素、字串引數的行為；測試 helper 與 `test/greet.test.mjs` 的幾乎重複）列在結案報告，不開票 | t7 信箱 to-integrator#2、to-lane#2；`review_reports/review_T-T7-01.md` |
 | 2026-12-23 | 整合者 | 5b 第 2 波：`integ/s17-drill` 自 `main` @ `da55749` 重開，以 `--no-ff` 合進 t7（merge `1939e66`），零衝突、沒有需審的解衝突；merge-invariants PASS；build exit 0；`npm audit` 回 `ENOLOCK`（零依賴）；整合層 CI run 51319691497 @ `1939e66` 綠；視窗以 `lane-launch --close-finished` 關閉，`agc feature finish --shipped` 已跑 t7 | 本檔 |
+| 2026-12-24 | 人類 | 追認 代理第 1 項 | reply #1 |
 
 ## 接手步驟
 （事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
