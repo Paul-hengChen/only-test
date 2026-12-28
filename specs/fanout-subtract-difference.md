@@ -3,7 +3,7 @@ base: a1d7e32    integration branch: integ/subtract-difference
 target: main
 mailbox: ../only-test-lanes/_mailbox
 
-**狀態：進行中 2026-12-28。第 1 波（t8）待派工；下一波是第 2 波（t9），在第 1 波的 PR 合併後開。**
+**狀態：進行中 2026-12-28。第 1 波完成；下一波是第 2 波（t9），在第 1 波的 PR 合併後開。** 第 1 波：t8（T8，merge `91101be`）合進 `integ/subtract-difference`；Roll-up：t8 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；CI lane 層 run 52213909166、整合層 run 52213988698 綠。
 
 範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-12-28-subtract-difference.md」，2026-12-28，在調節器下開啟，無人值守模式：`unattendedAfterMinutes` 1、`prAutoMerge` true、`waveDoneAt` 預設 `merged`）。票面以討論紀錄的裁定 Q1–Q4 與票檔 `docs/tickets/T8.md`、`docs/tickets/T9.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-12-28）。一張票一條 lane。每個波次各以一個 PR 合進 `main`；`integ/subtract-difference` 在第 1 波合併、刪除後，第 2 波自當時的 `main` 重開同名分支。本清單不發版。
 
@@ -57,3 +57,25 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-28 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（2 張票），核准的 1 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-12-28-subtract-difference.md` |
 | 2026-12-28 | 整合者 | 派工前核對：`base:` 由 `9f9f940`（不含本清單，lane 無法滿足 manifest tier 條件 (2)）改為帶著本清單的 `a1d7e32`；Lanes 表不變 | 本檔 |
 | 2026-12-28 | 整合者 | t8 cut 預審 `close`（to-lane#1）：spec @ `91b269f`；`check --cut` exit 0（1 票、2 token、0 越界）；S1–S4 皆有實作 task（T-T8-02），qa T-T8-01 | t8 信箱 to-integrator#1、to-lane#1 |
+| 2026-12-28 | 整合者 | t8 收工回報核對通過並 `close`（to-lane#2）：`feat/t8-subtract` @ `46d4681`；`fanout check --base a1d7e32` 13 檔、0 越界；證據 `review_reports/review_T-T8-01.md` 第 1 輪 APPROVED（covers T-T8-01、T-T8-02）；worktree 乾淨；無 pending-tickets；lane 層 CI run 52213909166 綠。裁判 recommended 一項（S1 唯一的例子結果為正，回傳絕對值的實作也能通過四個測試；實作本身正確）與 optional 一項（`NaN` 會被接受，與 `add` 相同，票面沒涵蓋）列在結案報告，不開票 | t8 信箱 to-integrator#2、to-lane#2；`review_reports/review_T-T8-01.md` |
+| 2026-12-28 | 整合者 | 5b 第 1 波：`integ/subtract-difference` 以 `--no-ff` 合進 t8（merge `91101be`），零衝突、沒有需審的解衝突；merge-invariants PASS；build exit 0；`npm audit` 回 `ENOLOCK`（零依賴、沒有 lockfile）；整合層 CI run 52213988698 @ `91101be` 綠；視窗以 `lane-launch --close-finished` 關閉，`agc feature finish --shipped` 已跑 t8 | 本檔 |
+
+## 接手步驟
+（事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
+### 核對 primary
+- 目標分支：main @ 9f9f940
+- 目標分支對 origin：一致
+- git status：乾淨
+- worktree：primary（main ← integ/subtract-difference @ 61fdbea）
+- lane-status：primary（main ← integ/subtract-difference @ 61fdbea）unreadable
+### 已結案
+- 第 1 波：t8（T8，`subtract`）已合進 `integ/subtract-difference`，經本波的 PR 合進 `main`；lane 紀錄在 `.current/history/2026-12/t8/`。
+- T8 是 `done`；沒有停下的票，沒有未配號的新發現，沒有代理裁決。
+- 第 2 波（t9，T9）還沒開，是本清單已核准的波次，由調節器開的下一個整合者啟動。
+### 待人類決定
+- 本次執行沒有把任何 PR 當成人類的回答。
+- 裁判的建議，都不擋合併、沒有開票，要不要開票由人類決定：T8 的 S1 唯一的例子結果為正，回傳絕對值的實作也能通過四個測試；`subtract` 接受 `NaN`，與 `add` 相同，票面沒涵蓋。
+- `src/add.mjs` 帶 JSDoc 區塊，`src/subtract.mjs` 依註解規則不加註解，兩者不一致，是否統一。
+- `CLAUDE.md`、`AGENTS.md`、`.antigravityrules` 的 agc 版本戳記是 5.0.0，舊於安裝版，是否要更新。
+### 進行中的背景工作
+無
