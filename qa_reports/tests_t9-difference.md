@@ -51,3 +51,9 @@ The test file was run against throwaway `src/difference.mjs` variants outside th
 | only the first two elements | fail | pass | pass | pass | pass |
 | bare `-`, no `subtract` | pass | pass | pass | fail | fail |
 | own check that copies `subtract`'s message | pass | pass | pass | fail | fail |
+
+## Run
+
+- `npm test` at commit 926ed29 on a clean tree: exit 1, 91 tests, 90 pass, 1 fail, 0 skipped. The one failure is `test/difference.test.mjs` (the import failure above, standing for S1–S5). Every other test passes.
+- `npm run build`: exit 0.
+- `npm audit --audit-level=high`: could not run (`ENOLOCK`, the repository has no lockfile); `package.json` declares no dependencies.
