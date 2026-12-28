@@ -59,6 +59,7 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-28 | 整合者 | t8 cut 預審 `close`（to-lane#1）：spec @ `91b269f`；`check --cut` exit 0（1 票、2 token、0 越界）；S1–S4 皆有實作 task（T-T8-02），qa T-T8-01 | t8 信箱 to-integrator#1、to-lane#1 |
 | 2026-12-28 | 整合者 | t8 收工回報核對通過並 `close`（to-lane#2）：`feat/t8-subtract` @ `46d4681`；`fanout check --base a1d7e32` 13 檔、0 越界；證據 `review_reports/review_T-T8-01.md` 第 1 輪 APPROVED（covers T-T8-01、T-T8-02）；worktree 乾淨；無 pending-tickets；lane 層 CI run 52213909166 綠。裁判 recommended 一項（S1 唯一的例子結果為正，回傳絕對值的實作也能通過四個測試；實作本身正確）與 optional 一項（`NaN` 會被接受，與 `add` 相同，票面沒涵蓋）列在結案報告，不開票 | t8 信箱 to-integrator#2、to-lane#2；`review_reports/review_T-T8-01.md` |
 | 2026-12-28 | 整合者 | 5b 第 1 波：`integ/subtract-difference` 以 `--no-ff` 合進 t8（merge `91101be`），零衝突、沒有需審的解衝突；merge-invariants PASS；build exit 0；`npm audit` 回 `ENOLOCK`（零依賴、沒有 lockfile）；整合層 CI run 52213988698 @ `91101be` 綠；視窗以 `lane-launch --close-finished` 關閉，`agc feature finish --shipped` 已跑 t8 | 本檔 |
+| 2026-12-28 | 整合者 | 第 2 波接手：`handoff --check` exit 0（3 項 `MOVED`，第 1 波 PR 已合併）；沒有新的人類回覆；`validate`、T9 票檔檢查、build 皆通過；launcher 啟動 t9（base `2361430`）。t9 cut 預審 `close`（to-lane#1）：spec @ `9212d26`；`check --cut` exit 0（1 票、2 token、0 越界）；S1–S5 皆有實作 task（T-T9-02），qa T-T9-01 | t9 信箱 to-integrator#1、to-lane#1 |
 
 ## 接手步驟
 （事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
