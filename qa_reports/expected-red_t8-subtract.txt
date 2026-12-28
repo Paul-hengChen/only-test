@@ -1,8 +1,0 @@
-# t8-subtract expected-red manifest (qa-engineer, T-T8-01, 2026-12-28)
-# Reason: src/subtract.mjs is not built yet (T-T8-02), so test/subtract.test.mjs
-# fails at import with ERR_MODULE_NOT_FOUND; node:test reports the whole file as
-# one failing test and none of the four scenario tests runs.
-test/subtract.test.mjs | S1 — two numbers are subtracted
-test/subtract.test.mjs | S2 — a non-number first argument is refused
-test/subtract.test.mjs | S3 — a non-number second argument is refused
-test/subtract.test.mjs | S4 — the first argument is checked first
