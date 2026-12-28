@@ -1,5 +1,5 @@
 # Fan-out: subtract and difference（T8 → T9，兩個波次）
-base: 9f9f940    integration branch: integ/subtract-difference
+base: a1d7e32    integration branch: integ/subtract-difference
 target: main
 mailbox: ../only-test-lanes/_mailbox
 
@@ -55,3 +55,4 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-28 | 人類 | 波次表：第 1 波 T8；第 2 波 T9，依賴 T8；票檔 T8、T9 與裁定 Q1–Q4 | `docs/discussions/2026-12-28-subtract-difference.md`（*Approval*），commit `6ac82bd` |
 | 2026-12-28 | 整合者 | Stage 1：兩條 lane、兩個波次；擁有欄互斥，無重劃、無拆票、無共用生成物 | 本檔 |
 | 2026-12-28 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（2 張票），核准的 1 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-12-28-subtract-difference.md` |
+| 2026-12-28 | 整合者 | 派工前核對：`base:` 由 `9f9f940`（不含本清單，lane 無法滿足 manifest tier 條件 (2)）改為帶著本清單的 `a1d7e32`；Lanes 表不變 | 本檔 |
