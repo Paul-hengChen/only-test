@@ -42,3 +42,9 @@ The test file was run against throwaway `src/subtract.mjs` variants outside the 
 | checks only `a` | pass | pass | fail | pass |
 | one combined check naming both parameters | pass | fail | fail | fail |
 | returns `b - a` | fail | pass | pass | pass |
+
+## Run
+
+- `npm test` at commit 42a0c15 on a clean tree: 87 tests, 86 pass, 1 fail, 0 skipped. The one failure is `test/subtract.test.mjs` (the import failure above, standing for S1–S4). Every other test passes.
+- `npm run build`: exit 0.
+- `npm audit --audit-level=high`: could not run (`ENOLOCK`, the repository has no lockfile); `package.json` declares no dependencies.
