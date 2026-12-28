@@ -1,9 +1,0 @@
-# t9-difference expected-red manifest (qa-engineer, T-T9-01, 2026-12-28)
-# Reason: src/difference.mjs is not built yet (T-T9-02), so test/difference.test.mjs
-# fails at import with ERR_MODULE_NOT_FOUND; node:test reports the whole file as
-# one failing test and none of the five scenario tests runs.
-test/difference.test.mjs | S1 — the rest of the list is subtracted from the first number
-test/difference.test.mjs | S2 — a single number is returned as it is
-test/difference.test.mjs | S3 — an empty list gives zero
-test/difference.test.mjs | S4 — a non-number among several elements is refused by subtract
-test/difference.test.mjs | S5 — a sole non-number element is refused by subtract
