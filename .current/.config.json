@@ -8,5 +8,7 @@
   "laneProtocolAddendum": "docs/lane-protocol-addendum.md",
   "prHost": "github",
   "prAutoMerge": true,
-  "unattendedAfterMinutes": 1
+  "unattendedAfterMinutes": 1,
+  "conductorEvents": true,
+  "conductorAnswers": true
 }
