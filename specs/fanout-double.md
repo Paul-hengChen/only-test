@@ -55,3 +55,4 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-30 | 整合者 | Stage 1：一條 lane、一個波次；無重劃、無拆票、無共用生成物 | 本檔 |
 | 2026-12-30 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（1 張票），核准的 0 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-12-30-reply-after-last-wave-trial.md` |
 | 2026-12-30 | 整合者 | 派工前核對：`base:` 由 `64b57ca`（不含本清單，lane 無法滿足 manifest tier 條件 (2)）改為帶著本清單的 `0ca552d`；Lanes 表不變 | 本檔 |
+| 2026-12-30 | 整合者 | t10 cut 預審 `close`（to-lane#1）：spec @ `3e46ad7`；`check --cut` exit 0（1 票、2 token、0 越界）；S1、S2 皆有實作 task（T-T10-02），qa T-T10-01；S3–S6 由人在合併後驗收，不開 task | t10 信箱 to-integrator#1、to-lane#1 |
