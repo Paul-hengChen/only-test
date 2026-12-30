@@ -37,3 +37,8 @@ The test file was run against throwaway copies outside the worktree, each with o
 | `n * 2` without a type check | ok | not ok |
 | type check with another message | ok | not ok |
 | type check, `n * n` | not ok | ok |
+
+## Run
+
+- `npm run build`: exit 0. The dependency audit cannot run: the repo has no lockfile and no dependencies.
+- `npm test` on commit cdea7d8, clean tree: 96 tests, 95 pass, 1 fail (`test/double.test.mjs`, import failure, which stands for S1 and S2). Before the change: 95 tests, 95 pass.
