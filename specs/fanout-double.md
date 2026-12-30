@@ -3,7 +3,7 @@ base: 0ca552d    integration branch: integ/double
 target: main
 mailbox: ../only-test-lanes/_mailbox
 
-**狀態：第 1 波完成（t10），未結案：T10 停在 `stopped — awaiting manual verification`，S3、S4、S5 已由人驗收通過（reply #1、#2、#3），等人驗收 S6。** 沒有其他波次。Roll-up：t10 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；CI lane 層 run 52686042305、整合層 run 52686115121 綠。
+**狀態：已結案 2026-12-30。第 1 波完成（t10）；T10 的 S3–S6 已由人驗收通過（reply #1–#4），票的 `status` 為 `done`。** 沒有其他波次。Roll-up：t10 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；CI lane 層 run 52686042305、整合層 run 52686115121 綠。
 
 範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-12-30-reply-after-last-wave-trial.md」，2026-12-30，在調節器下開啟，無人值守模式：`unattendedAfterMinutes` 1、`prAutoMerge` true、`waveDoneAt` 預設 `merged`）。票面以討論紀錄的裁定 R1–R6、Q1–Q3 與票檔 `docs/tickets/T10.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-12-30）。一張票一條 lane，以一個 PR 合進 `main`。本清單不發版。
 
@@ -61,21 +61,22 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-30 | 人類 | 部分驗收 T10 S3：驗收通過 | reply #1，外部程式 |
 | 2026-12-30 | 人類 | 部分驗收 T10 S4：驗收通過 | reply #2，外部程式 |
 | 2026-12-30 | 人類 | 部分驗收 T10 S5：驗收通過 | reply #3，外部程式 |
+| 2026-12-30 | 人類 | 驗收 T10：驗收通過 | reply #4，外部程式 |
 
 ## 接手步驟
 （事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
 ### 核對 primary
-- 目標分支：main @ 1e259cd
+- 目標分支：main @ 47d7c98
 - 目標分支對 origin：一致
 - git status：乾淨
-- worktree：primary（main ← integ/double @ f2ec893）
-- lane-status：primary（main ← integ/double @ f2ec893）unreadable
+- worktree：primary（main ← integ/double @ cdb8ab6）
+- lane-status：primary（main ← integ/double @ cdb8ab6）unreadable
 ### 已結案
 - 第 1 波：t10（T10，`double`）已合進 `main`（merge `9ca3e4c`，PR #20）；lane 紀錄在 `.current/history/2026-12/t10/`。
-- T10 的 S3、S4、S5 已由人驗收通過（Decisions 的 reply #1、#2、#3）；reply #1 經 PR #21 合進 `main`，reply #2、#3 經後續的記帳 PR 合進 `main`。
-- 沒有未配號的新發現，沒有代理裁決，沒有停在問題上的票。本清單沒有其他波次。
+- T10 的 S3–S6 已由人驗收通過（Decisions 的 reply #1–#4），票的 `status` 為 `done`；reply #1 經 PR #21、reply #2 與 #3 經 PR #22 合進 `main`，reply #4 與結案經後續的記帳 PR 合進 `main`。
+- 沒有未配號的新發現，沒有代理裁決，沒有停下的票。本清單沒有其他波次。
 ### 待人類決定
-- T10 的 S6 由人在合併後的 `main` 上驗收，指令與預期輸出在 `docs/tickets/T10.md` 該情境的 Verification 行。通過後，票才改成 `done`，本清單才結案。
+- 是否另開新的 fan-out，由人類決定；本清單沒有剩下的工作。
 - 本次執行沒有把任何 PR 當成人類的回答。
 - `CLAUDE.md`、`AGENTS.md`、`.antigravityrules` 的 agc 版本戳記是 5.0.0，舊於安裝版 6.5.0，是否要更新。
 ### 進行中的背景工作
