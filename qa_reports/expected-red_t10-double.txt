@@ -1,6 +1,0 @@
-# t10-double expected-red manifest (qa-engineer, T-T10-01, 2026-12-30)
-# Reason: src/double.mjs is not built yet (T-T10-02), so test/double.test.mjs
-# fails at import with ERR_MODULE_NOT_FOUND; node:test reports the whole file as
-# one failing test and neither scenario test runs.
-test/double.test.mjs | S1 — a number is doubled
-test/double.test.mjs | S2 — a non-number is refused
