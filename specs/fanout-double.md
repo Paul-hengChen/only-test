@@ -1,5 +1,5 @@
 # Fan-out: double（T10，一個波次）
-base: 64b57ca    integration branch: integ/double
+base: 0ca552d    integration branch: integ/double
 target: main
 mailbox: ../only-test-lanes/_mailbox
 
@@ -54,3 +54,4 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-30 | 人類 | 波次表：第 1 波 T10；票檔 T10 與裁定 R1–R6、Q1–Q3，其中 R3：S3–S6 只由人驗收，agent 不得以模擬代替 | `docs/discussions/2026-12-30-reply-after-last-wave-trial.md`（*Approval*），commit `fd4a39d` |
 | 2026-12-30 | 整合者 | Stage 1：一條 lane、一個波次；無重劃、無拆票、無共用生成物 | 本檔 |
 | 2026-12-30 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（1 張票），核准的 0 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-12-30-reply-after-last-wave-trial.md` |
+| 2026-12-30 | 整合者 | 派工前核對：`base:` 由 `64b57ca`（不含本清單，lane 無法滿足 manifest tier 條件 (2)）改為帶著本清單的 `0ca552d`；Lanes 表不變 | 本檔 |
