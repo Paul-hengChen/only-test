@@ -3,7 +3,7 @@ base: 0ca552d    integration branch: integ/double
 target: main
 mailbox: ../only-test-lanes/_mailbox
 
-**狀態：第 1 波完成（t10），未結案：T10 停在 `stopped — awaiting manual verification`，S3 已由人驗收通過（reply #1），等人驗收 S4–S6。** 沒有其他波次。Roll-up：t10 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；CI lane 層 run 52686042305、整合層 run 52686115121 綠。
+**狀態：第 1 波完成（t10），未結案：T10 停在 `stopped — awaiting manual verification`，S3、S4、S5 已由人驗收通過（reply #1、#2、#3），等人驗收 S6。** 沒有其他波次。Roll-up：t10 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；CI lane 層 run 52686042305、整合層 run 52686115121 綠。
 
 範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-12-30-reply-after-last-wave-trial.md」，2026-12-30，在調節器下開啟，無人值守模式：`unattendedAfterMinutes` 1、`prAutoMerge` true、`waveDoneAt` 預設 `merged`）。票面以討論紀錄的裁定 R1–R6、Q1–Q3 與票檔 `docs/tickets/T10.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-12-30）。一張票一條 lane，以一個 PR 合進 `main`。本清單不發版。
 
@@ -59,21 +59,23 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-30 | 整合者 | t10 收工回報核對通過並 `close`（to-lane#2）：`feat/t10-double` @ `470a52e`；`fanout check --base 0ca552d` 13 檔、0 越界；`review_T-T10-01.md`（在 commit `470a52e`）第 1 輪 APPROVED（covers T-T10-01、T-T10-02），無意見；worktree 乾淨；無 pending-tickets；lane 層 CI run 52686042305 綠 | t10 信箱 to-integrator#2、to-lane#2；commit `470a52e` |
 | 2026-12-30 | 整合者 | 5b 第 1 波：t10 只剩要由人驗收的 S3–S6，依無人值守模式先合併，票的 `status` 不變，依裁定 R3 不派模擬驗收；`integ/double` 以 `--no-ff` 合進 t10（merge `fbb4ae3`），零衝突、沒有需審的解衝突；merge-invariants PASS；build exit 0；`npm audit` 回 `ENOLOCK`（零依賴、沒有 lockfile）；整合層 CI run 52686115121 @ `fbb4ae3` 綠；視窗以 `lane-launch --close-finished` 關閉，`agc feature finish --shipped` 已跑 t10 | 本檔 |
 | 2026-12-30 | 人類 | 部分驗收 T10 S3：驗收通過 | reply #1，外部程式 |
+| 2026-12-30 | 人類 | 部分驗收 T10 S4：驗收通過 | reply #2，外部程式 |
+| 2026-12-30 | 人類 | 部分驗收 T10 S5：驗收通過 | reply #3，外部程式 |
 
 ## 接手步驟
 （事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
 ### 核對 primary
-- 目標分支：main @ 9ca3e4c
+- 目標分支：main @ 1e259cd
 - 目標分支對 origin：一致
 - git status：乾淨
-- worktree：primary（main ← integ/double @ d49574b）
-- lane-status：primary（main ← integ/double @ d49574b）unreadable
+- worktree：primary（main ← integ/double @ f2ec893）
+- lane-status：primary（main ← integ/double @ f2ec893）unreadable
 ### 已結案
 - 第 1 波：t10（T10，`double`）已合進 `main`（merge `9ca3e4c`，PR #20）；lane 紀錄在 `.current/history/2026-12/t10/`。
-- T10 的 S3 已由人驗收通過（Decisions 的 reply #1）；這一列經後續的記帳 PR 合進 `main`。
+- T10 的 S3、S4、S5 已由人驗收通過（Decisions 的 reply #1、#2、#3）；reply #1 經 PR #21 合進 `main`，reply #2、#3 經後續的記帳 PR 合進 `main`。
 - 沒有未配號的新發現，沒有代理裁決，沒有停在問題上的票。本清單沒有其他波次。
 ### 待人類決定
-- T10 的 S4、S5、S6 由人在合併後的 `main` 上驗收，指令與預期輸出在 `docs/tickets/T10.md` 各情境的 Verification 行。全部通過後，票才改成 `done`，本清單才結案。
+- T10 的 S6 由人在合併後的 `main` 上驗收，指令與預期輸出在 `docs/tickets/T10.md` 該情境的 Verification 行。通過後，票才改成 `done`，本清單才結案。
 - 本次執行沒有把任何 PR 當成人類的回答。
 - `CLAUDE.md`、`AGENTS.md`、`.antigravityrules` 的 agc 版本戳記是 5.0.0，舊於安裝版 6.5.0，是否要更新。
 ### 進行中的背景工作
