@@ -1,0 +1,56 @@
+# Fan-out: double（T10，一個波次）
+base: 64b57ca    integration branch: integ/double
+target: main
+mailbox: ../only-test-lanes/_mailbox
+
+**狀態：第 1 波進行中（t10）。** 沒有其他波次。
+
+範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-12-30-reply-after-last-wave-trial.md」，2026-12-30，在調節器下開啟，無人值守模式：`unattendedAfterMinutes` 1、`prAutoMerge` true、`waveDoneAt` 預設 `merged`）。票面以討論紀錄的裁定 R1–R6、Q1–Q3 與票檔 `docs/tickets/T10.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-12-30）。一張票一條 lane，以一個 PR 合進 `main`。本清單不發版。
+
+## 派工前核對（整合者，2026-12-30）
+- `main` = `origin/main` = `64b57ca`；`git worktree list` 只有 primary；`git status` 乾淨；`feat/t10-*`、`integ/double` 本機與 `origin` 原本都不存在；沒有開著的 PR。
+- primary 沒有 handoff；drift 檢查回報「task list exists but handoff state is missing」，與前幾份清單相同，屬預期，不 sync。
+- `.current/.config.json`：`cutApprovalAutoTier` = `{ "manifest": true }`；`laneProtocolAddendum` = `docs/lane-protocol-addendum.md`（存在、已追蹤）；沒有 `knowledge`、`laneLaunchLimit`、`sisterRepos`。
+- build = `npm run build`（沒有 tracked 產物）；全套 = `npm test`，在 `main` 上 95/95 綠；CI 在 `feat/**`、`integ/**`、`docs/**`、`main` push 與對 `main` 的 PR 觸發。
+- 沒有共用生成物。lane 擁有的 `src/`、`test/` 檔全是新檔，沒有既有測試讀它們或比對它們的輸出，因此沒有「需要更新基準」的檔。
+- `check-tickets.mjs`：1 個票檔、6 個情境、0 個問題。
+
+## Lanes
+| lane | 票 | branch | worktree | 擁有 | 禁止 | 範圍切線 | 相依 | 波次 | approval |
+|---|---|---|---|---|---|---|---|---|---|
+| t10 | T10 | feat/t10-double | ../only-test-lanes/t10 | `src/double.mjs`（新）、`test/double.test.mjs`（新）、`specs/t10-*.md`、`.current/t10/**`、`qa_reports/*T10*`、`qa_reports/*t10*`、`review_reports/*T10*`、`review_reports/*t10*` | `src/add.mjs`、`src/csv.mjs`、`src/default-name.json`、`src/difference.mjs`、`src/greet-all.mjs`、`src/greet.mjs`、`src/multiply.mjs`、`src/product.mjs`、`src/subtract.mjs`、`src/sum.mjs`、`src/table-cli.mjs`、`src/table.mjs`；`test/add.test.mjs`、`test/csv.test.mjs`、`test/difference.test.mjs`、`test/greet-all.test.mjs`、`test/greet.test.mjs`、`test/multiply.test.mjs`、`test/product.test.mjs`、`test/smoke.test.mjs`、`test/subtract.test.mjs`、`test/sum.test.mjs`、`test/table-cli.test.mjs`、`test/table.test.mjs`；`docs/discussions/**`；`specs/fanout-*.md`；`.github/**`；`package.json`、`tasks.md`、`README.md`、`AGENTS.md`、`CLAUDE.md`、`.antigravityrules`；`.current/.config.json` | 做：T10 的 S1、S2（自動測試）與具名 export `double`，照 `src/subtract.mjs` 的慣例、不改它。不做：S3–S6 的驗收，由人在合併後的 `main` 上做，不改成 `command` 或自動測試，也不由 agent 模擬；任何依賴或 `package.json` 變動 | 無 | 1 | — |
+
+## 所有權重劃（相對於 lane-protocol 預設）
+- 無重劃、無拆票。擁有欄等於票的 allowed paths 加上該 lane 自己的記帳檔。
+- lane 可以改自己的票檔，只限 lane-protocol §3 列的五個部分。
+
+### 交給 lane 的 PM（寫進 cut）
+- 這是批次 lane，規則照 lane-protocol §3 *批次 lane*。`approval` 留空：cut 經整合者信箱預審 `close` 後走憲法 §3.1 manifest tier，稽核句寫 `cut-approved: manifest-tier (specs/fanout-double.md, Decisions <核准該 cut 的 Decisions 列日期>)`。
+- 一個 feature、一次 cut，寫在 `specs/t10-*.md`；S1、S2 都要有實作 task，不只 qa task。S3–S6 在 cut 裡列為「由人在合併後驗收」，不開 task。cut 預審的信件 `type: proposal`，`re:` 含 `cut`（例如 `re: cut t10`）。
+- code-reviewer PASS 之後，票的 `status` 是 `stopped — awaiting manual verification`，不是 `done`。
+- task id 用 `T-T10-NN`（例如 `T-T10-01`）；報告檔名帶票號或 lane 名。
+- 禁止 `git commit --amend`；收工前確認證據檔沒有絕對路徑。
+
+## 完成定義 → 票
+| 完成定義條目 | 由哪張票讓它成立 | 同一波？ |
+|---|---|---|
+| `double(n)` 回傳 `n * 2`（含 `double(0)`）；非數字以固定訊息的 TypeError 拒絕（T10 S1、S2） | t10（T10） | ✓（第 1 波） |
+| 四個由人執行的 `node -e` 指令印出預期結果（T10 S3–S6） | t10（T10）提供函式；人在合併後的 `main` 上驗收 | 程式 ✓（第 1 波）；驗收在合併之後 |
+| 合併後全套 CI 綠 | 整合者（5b） | ✓ |
+
+## 整合後（整合者自己的 commit／接線）
+- 沒有接線票。不發版。
+- 第 1 波 PR 合併後，整合者向調節器回報 wave-done。T10 停在 `stopped — awaiting manual verification`，等人驗收 S3–S6；在那之前本清單不結案。
+
+## 合併順序
+1. 第 1 波：`integ/double` 自 `main` 開 ← `--no-ff` t10，merge 後跑 merge-invariants → build、CI、記帳、`finish`（`--shipped --base integ/double`）→ PR、auto-merge。
+
+## Dispatch pins
+- t10：無 pin。
+
+## Decisions
+| 日期 | 裁決者 | 內容 | 出處 |
+|---|---|---|---|
+| 2026-12-30 | 人類 | 波次表：第 1 波 T10；票檔 T10 與裁定 R1–R6、Q1–Q3，其中 R3：S3–S6 只由人驗收，agent 不得以模擬代替 | `docs/discussions/2026-12-30-reply-after-last-wave-trial.md`（*Approval*），commit `fd4a39d` |
+| 2026-12-30 | 整合者 | Stage 1：一條 lane、一個波次；無重劃、無拆票、無共用生成物 | 本檔 |
+| 2026-12-30 | 整合者 | 自動：只改順序或分組 — 票組與核准的波次表相同（1 張票），核准的 0 條相依都保留，每條 lane 的擁有檔都在其票的允許路徑內（`fanout.mjs waves` exit 0） | 本檔；`docs/discussions/2026-12-30-reply-after-last-wave-trial.md` |
