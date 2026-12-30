@@ -3,7 +3,7 @@ base: 0ca552d    integration branch: integ/double
 target: main
 mailbox: ../only-test-lanes/_mailbox
 
-**狀態：第 1 波完成（t10），未結案：T10 停在 `stopped — awaiting manual verification`，S3、S4、S5 已由人驗收通過（reply #1、#2、#3），等人驗收 S6。** 沒有其他波次。Roll-up：t10 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；CI lane 層 run 52686042305、整合層 run 52686115121 綠。
+**狀態：已結案 2026-12-30。第 1 波完成（t10）；T10 的 S3–S6 已由人驗收通過（reply #1–#4），票的 `status` 為 `done`。** 沒有其他波次。Roll-up：t10 2 個 task、hop 4/14、review 退回 0 次、證據 2/2；CI lane 層 run 52686042305、整合層 run 52686115121 綠。
 
 範圍由人類指定（integrator prompt「fan-out docs/discussions/2026-12-30-reply-after-last-wave-trial.md」，2026-12-30，在調節器下開啟，無人值守模式：`unattendedAfterMinutes` 1、`prAutoMerge` true、`waveDoneAt` 預設 `merged`）。票面以討論紀錄的裁定 R1–R6、Q1–Q3 與票檔 `docs/tickets/T10.md` 為準，不重開；波次表在討論紀錄 *Approval* 核准（2026-12-30）。一張票一條 lane，以一個 PR 合進 `main`。本清單不發版。
 
@@ -61,6 +61,7 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-30 | 人類 | 部分驗收 T10 S3：驗收通過 | reply #1，外部程式 |
 | 2026-12-30 | 人類 | 部分驗收 T10 S4：驗收通過 | reply #2，外部程式 |
 | 2026-12-30 | 人類 | 部分驗收 T10 S5：驗收通過 | reply #3，外部程式 |
+| 2026-12-30 | 人類 | 驗收 T10：驗收通過 | reply #4，外部程式 |
 
 ## 接手步驟
 （事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
