@@ -58,6 +58,7 @@ mailbox: ../only-test-lanes/_mailbox
 | 2026-12-30 | 整合者 | t10 cut 預審 `close`（to-lane#1）：spec @ `3e46ad7`；`check --cut` exit 0（1 票、2 token、0 越界）；S1、S2 皆有實作 task（T-T10-02），qa T-T10-01；S3–S6 由人在合併後驗收，不開 task | t10 信箱 to-integrator#1、to-lane#1 |
 | 2026-12-30 | 整合者 | t10 收工回報核對通過並 `close`（to-lane#2）：`feat/t10-double` @ `470a52e`；`fanout check --base 0ca552d` 13 檔、0 越界；`review_T-T10-01.md`（在 commit `470a52e`）第 1 輪 APPROVED（covers T-T10-01、T-T10-02），無意見；worktree 乾淨；無 pending-tickets；lane 層 CI run 52686042305 綠 | t10 信箱 to-integrator#2、to-lane#2；commit `470a52e` |
 | 2026-12-30 | 整合者 | 5b 第 1 波：t10 只剩要由人驗收的 S3–S6，依無人值守模式先合併，票的 `status` 不變，依裁定 R3 不派模擬驗收；`integ/double` 以 `--no-ff` 合進 t10（merge `fbb4ae3`），零衝突、沒有需審的解衝突；merge-invariants PASS；build exit 0；`npm audit` 回 `ENOLOCK`（零依賴、沒有 lockfile）；整合層 CI run 52686115121 @ `fbb4ae3` 綠；視窗以 `lane-launch --close-finished` 關閉，`agc feature finish --shipped` 已跑 t10 | 本檔 |
+| 2026-12-30 | 人類 | 部分驗收 T10 S3：驗收通過 | reply #1，外部程式 |
 
 ## 接手步驟
 （事實欄位由 `node scripts/fanout.mjs handoff` 產生；接手時先跑 `node scripts/fanout.mjs handoff --check <manifest>`。`<待填：…>` 由整合者填寫。）
